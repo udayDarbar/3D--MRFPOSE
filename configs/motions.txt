@@ -1,0 +1,35 @@
+# 3D-MRFPose — the 17 AMASS motion sequences that constitute this benchmark
+#
+# Format:  <motion_id>  <subset>  <relative_path_within_subset>
+#
+# These are IDENTIFIERS, not AMASS content. Obtain the .npz files yourself from
+# https://amass.is.tue.mpg.de under the AMASS licence, then point the pipeline at
+# your local AMASS root.
+#
+# Pinning this list is what makes regeneration deterministic. The original run
+# selected motions via random.shuffle(seed=42) over a directory scan, whose result
+# depends on filesystem enumeration order and is therefore NOT portable. Reproducing
+# *this* benchmark means using exactly these 17 motions rather than re-drawing.
+#
+# 15 CMU + 2 ACCAD = 17.  GRAB is NOT part of this benchmark.
+# Each motion is rendered across 3 genders x 4 body shapes = 12 configurations,
+# giving 17 x 12 = 204 possible; 200 are realised.
+
+05_01     CMU    05/05_01_stageii.npz
+13_41     CMU    13/13_41_stageii.npz
+15_01     CMU    15/15_01_stageii.npz
+30_03     CMU    30/30_03_stageii.npz
+30_15     CMU    30/30_15_stageii.npz
+32_22     CMU    32/32_22_stageii.npz
+64_28     CMU    64/64_28_stageii.npz
+74_19     CMU    74/74_19_stageii.npz
+79_25     CMU    79/79_25_stageii.npz
+83_65     CMU    83/83_65_stageii.npz
+88_03     CMU    88/88_03_stageii.npz
+91_32     CMU    91/91_32_stageii.npz
+91_42     CMU    91/91_42_stageii.npz
+105_17    CMU    105/105_17_stageii.npz
+118_19    CMU    118/118_19_stageii.npz
+
+E20_-_dodge_right   ACCAD   MartialArtsWalksTurns_c3d/E20_-_dodge_right_stageii.npz
+QkWalk1             ACCAD   s007/QkWalk1_stageii.npz

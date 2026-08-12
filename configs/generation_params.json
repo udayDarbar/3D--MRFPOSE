@@ -1,0 +1,116 @@
+{
+  "_comment": [
+    "Complete simulation configuration for the 3D-MRFPose benchmark.",
+    "Values are verbatim from pipeline/03_sionna_raytrace/gen_cir_doppler_local.py and",
+    "pipeline/02_blender_smplx/script5_scaled_v2.py, cross-checked against the HDF5 file",
+    "attributes of the generated dataset. Together with configs/motions.txt and",
+    "configs/body_variants.json this pins regeneration to THIS benchmark."
+  ],
+
+  "simulator": {
+    "name": "Sionna RT",
+    "version": "2.0.1",
+    "backend": "pytorch/cuda"
+  },
+
+  "bands": {
+    "_order": "CIR array band axis index 0,1,2",
+    "names": ["2g4", "5g", "mmw"],
+    "frequencies_hz": [2.4e9, 5.0e9, 60.0e9],
+    "internal_keys": ["24ghz", "5ghz", "60ghz"]
+  },
+
+  "antennas": {
+    "tx_positions_m": [
+      [-0.10, 1.828, 2.20],
+      [ 0.00, 1.828, 2.20],
+      [ 0.10, 1.828, 2.20]
+    ],
+    "rx_positions_m": [
+      [-2.30, -1.68, 1.80],
+      [ 2.30, -1.68, 1.80],
+      [ 2.30,  1.68, 1.80],
+      [-2.30,  1.68, 1.80]
+    ],
+    "n_tx": 3,
+    "n_rx": 4,
+    "_comment": "3 co-located TX form a small array on the ceiling-wall junction; 4 RX at room corners, 1.8 m height."
+  },
+
+  "solver": {
+    "max_depth": 5,
+    "max_paths_kept": 25,
+    "los": true,
+    "specular_reflection": true,
+    "refraction": true,
+    "n_taps_static": 256,
+    "n_taps_time": 64,
+    "_comment": "max_paths_kept = top-K by |a| at t=0, per (tx, rx) pair."
+  },
+
+  "doppler": {
+    "num_time_steps": 8,
+    "sampling_frequency_hz": 200.0,
+    "normalize_delays": false
+  },
+
+  "room": {
+    "_comment": "Measured from the Machine Learning Lab, LSU Shreveport. Built by pipeline/02_blender_smplx/create_room.py.",
+    "interior_length_m": 4.97,
+    "interior_width_m": 3.657,
+    "material_classes": ["itu_glass", "itu_metal", "itu_plasterboard", "itu_wood", "itu_concrete"]
+  },
+
+  "sampling": {
+    "frame_step": 4,
+    "max_frames_per_sequence": 30,
+    "_comment": "Every 4th mocap frame (~7-8 fps from 30 fps source), capped at 30 frames per configuration."
+  },
+
+  "validity_filter": {
+    "name": "quality15",
+    "min_valid_paths": 15,
+    "predicate": "retain frame iff cir_valid.sum() >= 15",
+    "candidates": 6084,
+    "dropped": 123,
+    "retained": 5961,
+    "_comment": [
+      "The result is invariant to this threshold anywhere in [1, 300]: retained frames have",
+      "all 300 path slots valid (3 bands x 4 rx x 25 paths) and dropped frames have exactly 0.",
+      "Dropped frames are unpopulated rows - the trace produced no output at all."
+    ]
+  },
+
+  "chunking": {
+    "frames_per_chunk": 500,
+    "_comment": "Atomic chunks; final chunk is a remainder."
+  },
+
+  "split": {
+    "scheme": "unseen_sequence_v2",
+    "unit": "configuration = {motion} x {gender} x {body_shape}",
+    "train": 140,
+    "val": 30,
+    "test": 30,
+    "total": 200,
+    "frozen_in": "splits/{train,val,test}_sequences.txt",
+    "_warning": "Configurations are held out, NOT motions. 15 of 17 motions appear in all three splits."
+  },
+
+  "training_window": {
+    "T": 8,
+    "stride": 2,
+    "_comment": "The 't8_s2' component of the canonical run id."
+  },
+
+  "determinism": {
+    "original_motion_selection": "random.shuffle(seed=42) over a directory scan",
+    "portable": false,
+    "_comment": [
+      "The original selection is NOT reproducible across machines because it depends on",
+      "filesystem enumeration order. configs/motions.txt pins the resulting 17 motions",
+      "explicitly, which is what makes regeneration of THIS benchmark deterministic.",
+      "GPU ray tracing may still not be bit-identical across hardware - see README."
+    ]
+  }
+}

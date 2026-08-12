@@ -1,0 +1,49 @@
+{
+  "_comment": [
+    "SMPL-X body variants used to generate the 3D-MRFPose benchmark.",
+    "3 genders x 4 shape presets = 12 variants per motion.",
+    "Beta vectors are SMPL-X shape coefficients (first 10 components).",
+    "Verbatim from pipeline/02_blender_smplx/script5_scaled_v2.py BODY_SHAPES (lines 169-174).",
+    "SMPL-X body models are NOT redistributed - obtain from https://smpl-x.is.tue.mpg.de"
+  ],
+
+  "genders": ["female", "male", "neutral"],
+
+  "beta_semantics": {
+    "index_0": "overall size / weight",
+    "index_1": "height",
+    "index_2_to_9": "unused in this benchmark (held at 0.0)"
+  },
+
+  "shapes": {
+    "thin":    [-1.5, -0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    "average": [ 0.0,  0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    "heavy":   [ 2.0,  0.5, 0.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    "tall":    [ 0.3,  1.8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  },
+
+  "reference_heights_m": {
+    "_comment": "Neutral-shape standing height per gender, as reported by the SMPL-X Blender addon.",
+    "female": 1.657,
+    "male": 1.791,
+    "neutral": 1.719
+  },
+
+  "rf_tissue_properties": {
+    "_comment": [
+      "Per-tissue dielectric properties assigned to the body mesh.",
+      "Tuple order: (eps_2.4GHz, sigma_2.4GHz, eps_5GHz, sigma_5GHz, eps_60GHz, sigma_60GHz, thickness_m).",
+      "From pipeline/02_blender_smplx/'4_Add SMPL-X body + assign_tissue_RF_materials.py'."
+    ],
+    "skin":   [38.0, 1.46, 34.0, 3.30, 17.0, 15.1, 0.002],
+    "fat":    [ 5.28, 0.10,  5.17, 0.18,  4.50, 0.81, 0.008],
+    "muscle": [52.7,  1.74, 51.0,  3.54, 39.8, 14.2, 0.060],
+    "bone":   [13.1,  0.09, 12.7,  0.16, 11.3,  0.60, 0.015]
+  },
+
+  "configuration_count": {
+    "possible": 204,
+    "realised": 200,
+    "_comment": "17 motions x 12 variants = 204; 4 combinations absent. splits/ enumerates the realised 200."
+  }
+}

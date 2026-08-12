@@ -1,0 +1,270 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "description": "RF material properties database for Wi-Fi simulation",
+    "frequencies_ghz": [2.4, 5.0, 28.0, 60.0],
+    "note": "Values are frequency-dependent. Use interpolation for intermediate frequencies.",
+    "sources": ["IEEE 802.11", "ITU-R P.2040", "Wireless InSite Material Library"]
+  },
+  
+  "materials": {
+    "drywall": {
+      "description": "Standard gypsum board (drywall)",
+      "typical_thickness_m": 0.0127,
+      "density_kg_m3": 640,
+      "properties_by_frequency": {
+        "2.4": {"permittivity": 3.5, "conductivity": 0.005, "loss_tangent": 0.05},
+        "5.0": {"permittivity": 3.2, "conductivity": 0.008, "loss_tangent": 0.06},
+        "28.0": {"permittivity": 2.9, "conductivity": 0.015, "loss_tangent": 0.08},
+        "60.0": {"permittivity": 2.7, "conductivity": 0.025, "loss_tangent": 0.10}
+      },
+      "typical_path_loss_db": {
+        "2.4": 3.0,
+        "5.0": 3.5,
+        "28.0": 5.0,
+        "60.0": 7.0
+      }
+    },
+    
+    "concrete": {
+      "description": "Reinforced concrete",
+      "typical_thickness_m": 0.15,
+      "density_kg_m3": 2400,
+      "properties_by_frequency": {
+        "2.4": {"permittivity": 6.0, "conductivity": 0.05, "loss_tangent": 0.10},
+        "5.0": {"permittivity": 5.5, "conductivity": 0.08, "loss_tangent": 0.12},
+        "28.0": {"permittivity": 5.0, "conductivity": 0.15, "loss_tangent": 0.15},
+        "60.0": {"permittivity": 4.8, "conductivity": 0.25, "loss_tangent": 0.18}
+      },
+      "typical_path_loss_db": {
+        "2.4": 12.0,
+        "5.0": 15.0,
+        "28.0": 22.0,
+        "60.0": 30.0
+      },
+      "note": "Values increase significantly with rebar content"
+    },
+    
+    "brick": {
+      "description": "Standard clay brick",
+      "typical_thickness_m": 0.10,
+      "density_kg_m3": 1800,
+      "properties_by_frequency": {
+        "2.4": {"permittivity": 4.0, "conductivity": 0.02, "loss_tangent": 0.06},
+        "5.0": {"permittivity": 3.8, "conductivity": 0.03, "loss_tangent": 0.08},
+        "28.0": {"permittivity": 3.5, "conductivity": 0.05, "loss_tangent": 0.10},
+        "60.0": {"permittivity": 3.3, "conductivity": 0.08, "loss_tangent": 0.12}
+      },
+      "typical_path_loss_db": {
+        "2.4": 6.0,
+        "5.0": 8.0,
+        "28.0": 12.0,
+        "60.0": 16.0
+      }
+    },
+    
+    "wood_dry": {
+      "description": "Dry wood (< 15% moisture)",
+      "typical_thickness_m": 0.02,
+      "density_kg_m3": 600,
+      "properties_by_frequency": {
+        "2.4": {"permittivity": 2.0, "conductivity": 0.001, "loss_tangent": 0.01},
+        "5.0": {"permittivity": 1.9, "conductivity": 0.002, "loss_tangent": 0.02},
+        "28.0": {"permittivity": 1.8, "conductivity": 0.003, "loss_tangent": 0.03},
+        "60.0": {"permittivity": 1.7, "conductivity": 0.005, "loss_tangent": 0.04}
+      },
+      "typical_path_loss_db": {
+        "2.4": 2.0,
+        "5.0": 2.5,
+        "28.0": 3.5,
+        "60.0": 5.0
+      }
+    },
+    
+    "glass_window": {
+      "description": "Standard window glass",
+      "typical_thickness_m": 0.006,
+      "density_kg_m3": 2500,
+      "properties_by_frequency": {
+        "2.4": {"permittivity": 6.5, "conductivity": 0.00001, "loss_tangent": 0.0001},
+        "5.0": {"permittivity": 6.3, "conductivity": 0.00002, "loss_tangent": 0.0002},
+        "28.0": {"permittivity": 6.0, "conductivity": 0.00005, "loss_tangent": 0.0005},
+        "60.0": {"permittivity": 5.8, "conductivity": 0.00010, "loss_tangent": 0.001}
+      },
+      "typical_path_loss_db": {
+        "2.4": 2.0,
+        "5.0": 3.0,
+        "28.0": 4.0,
+        "60.0": 5.0
+      }
+    },
+    
+    "metal_aluminum": {
+      "description": "Aluminum (conductors)",
+      "typical_thickness_m": 0.001,
+      "density_kg_m3": 2700,
+      "properties_by_frequency": {
+        "2.4": {"permittivity": 1.0, "conductivity": 3.5e7, "loss_tangent": 1e10},
+        "5.0": {"permittivity": 1.0, "conductivity": 3.5e7, "loss_tangent": 1e10},
+        "28.0": {"permittivity": 1.0, "conductivity": 3.5e7, "loss_tangent": 1e10},
+        "60.0": {"permittivity": 1.0, "conductivity": 3.5e7, "loss_tangent": 1e10}
+      },
+      "typical_path_loss_db": {
+        "2.4": 100.0,
+        "5.0": 100.0,
+        "28.0": 100.0,
+        "60.0": 100.0
+      },
+      "note": "Effectively opaque to RF. Use high attenuation in simulation."
+    },
+    
+    "plastic_abs": {
+      "description": "ABS plastic (monitors, keyboards)",
+      "typical_thickness_m": 0.003,
+      "density_kg_m3": 1050,
+      "properties_by_frequency": {
+        "2.4": {"permittivity": 3.0, "conductivity": 0.01, "loss_tangent": 0.02},
+        "5.0": {"permittivity": 2.9, "conductivity": 0.015, "loss_tangent": 0.03},
+        "28.0": {"permittivity": 2.7, "conductivity": 0.025, "loss_tangent": 0.05},
+        "60.0": {"permittivity": 2.6, "conductivity": 0.040, "loss_tangent": 0.07}
+      },
+      "typical_path_loss_db": {
+        "2.4": 1.0,
+        "5.0": 1.5,
+        "28.0": 2.5,
+        "60.0": 3.5
+      }
+    },
+    
+    "carpet": {
+      "description": "Carpet with padding",
+      "typical_thickness_m": 0.015,
+      "density_kg_m3": 400,
+      "properties_by_frequency": {
+        "2.4": {"permittivity": 1.3, "conductivity": 0.0001, "loss_tangent": 0.005},
+        "5.0": {"permittivity": 1.25, "conductivity": 0.0002, "loss_tangent": 0.008},
+        "28.0": {"permittivity": 1.2, "conductivity": 0.0005, "loss_tangent": 0.012},
+        "60.0": {"permittivity": 1.15, "conductivity": 0.001, "loss_tangent": 0.015}
+      },
+      "typical_path_loss_db": {
+        "2.4": 0.5,
+        "5.0": 0.8,
+        "28.0": 1.2,
+        "60.0": 1.5
+      }
+    },
+    
+    "human_tissue_average": {
+      "description": "Average human body tissue (simplified model)",
+      "typical_thickness_m": 0.2,
+      "density_kg_m3": 1050,
+      "properties_by_frequency": {
+        "2.4": {"permittivity": 50.0, "conductivity": 1.5, "loss_tangent": 0.30},
+        "5.0": {"permittivity": 45.0, "conductivity": 2.0, "loss_tangent": 0.35},
+        "28.0": {"permittivity": 35.0, "conductivity": 8.0, "loss_tangent": 0.50},
+        "60.0": {"permittivity": 25.0, "conductivity": 15.0, "loss_tangent": 0.70}
+      },
+      "typical_path_loss_db": {
+        "2.4": 15.0,
+        "5.0": 20.0,
+        "28.0": 35.0,
+        "60.0": 50.0
+      },
+      "note": "Simplified single-layer model. Use multi-layer for accuracy."
+    },
+    
+    "human_tissue_skin": {
+      "description": "Human skin layer",
+      "typical_thickness_m": 0.002,
+      "density_kg_m3": 1100,
+      "properties_by_frequency": {
+        "2.4": {"permittivity": 40.0, "conductivity": 0.8, "loss_tangent": 0.20},
+        "5.0": {"permittivity": 38.0, "conductivity": 1.2, "loss_tangent": 0.25},
+        "28.0": {"permittivity": 30.0, "conductivity": 4.0, "loss_tangent": 0.40},
+        "60.0": {"permittivity": 22.0, "conductivity": 8.0, "loss_tangent": 0.60}
+      }
+    },
+    
+    "human_tissue_muscle": {
+      "description": "Human muscle tissue",
+      "typical_thickness_m": 0.05,
+      "density_kg_m3": 1090,
+      "properties_by_frequency": {
+        "2.4": {"permittivity": 52.0, "conductivity": 1.7, "loss_tangent": 0.35},
+        "5.0": {"permittivity": 48.0, "conductivity": 2.5, "loss_tangent": 0.40},
+        "28.0": {"permittivity": 38.0, "conductivity": 10.0, "loss_tangent": 0.60},
+        "60.0": {"permittivity": 28.0, "conductivity": 18.0, "loss_tangent": 0.80}
+      }
+    },
+    
+    "human_tissue_fat": {
+      "description": "Human fat/adipose tissue",
+      "typical_thickness_m": 0.015,
+      "density_kg_m3": 920,
+      "properties_by_frequency": {
+        "2.4": {"permittivity": 5.5, "conductivity": 0.05, "loss_tangent": 0.10},
+        "5.0": {"permittivity": 5.2, "conductivity": 0.08, "loss_tangent": 0.12},
+        "28.0": {"permittivity": 4.5, "conductivity": 0.20, "loss_tangent": 0.18},
+        "60.0": {"permittivity": 4.0, "conductivity": 0.35, "loss_tangent": 0.25}
+      }
+    },
+    
+    "human_tissue_bone": {
+      "description": "Human cortical bone",
+      "typical_thickness_m": 0.01,
+      "density_kg_m3": 1850,
+      "properties_by_frequency": {
+        "2.4": {"permittivity": 12.0, "conductivity": 0.15, "loss_tangent": 0.12},
+        "5.0": {"permittivity": 11.0, "conductivity": 0.25, "loss_tangent": 0.15},
+        "28.0": {"permittivity": 9.0, "conductivity": 0.60, "loss_tangent": 0.22},
+        "60.0": {"permittivity": 7.5, "conductivity": 1.00, "loss_tangent": 0.30}
+      }
+    }
+  },
+  
+  "composite_materials": {
+    "drywall_wall_assembly": {
+      "description": "Standard interior wall: drywall-airgap-drywall",
+      "layers": [
+        {"material": "drywall", "thickness_m": 0.0127},
+        {"material": "air", "thickness_m": 0.089, "permittivity": 1.0, "conductivity": 0.0},
+        {"material": "drywall", "thickness_m": 0.0127}
+      ],
+      "effective_properties_2_4ghz": {
+        "permittivity": 2.8,
+        "conductivity": 0.003,
+        "total_thickness_m": 0.1144
+      }
+    },
+    
+    "concrete_rebar": {
+      "description": "Concrete with 2% rebar by volume",
+      "base_material": "concrete",
+      "adjustment_factors": {
+        "conductivity_multiplier": 5.0,
+        "note": "Rebar significantly increases conductivity"
+      }
+    }
+  },
+  
+  "calculation_formulas": {
+    "path_loss_friis": "PL(dB) = 20*log10(d) + 20*log10(f) + 20*log10(4*π/c)",
+    "material_attenuation": "A(dB) = 8.686 * d * sqrt((π * f * μ * ε) / 2) * sqrt(sqrt(1 + (σ/(2*π*f*ε))^2) - 1)",
+    "where": {
+      "d": "distance through material (m)",
+      "f": "frequency (Hz)",
+      "μ": "permeability (H/m)",
+      "ε": "permittivity (F/m)",
+      "σ": "conductivity (S/m)",
+      "c": "speed of light (m/s)"
+    }
+  },
+  
+  "usage_notes": {
+    "moisture_effect": "Moisture content significantly increases permittivity and conductivity. Dry values are provided; wet materials can have 2-10x higher values.",
+    "temperature_effect": "Properties vary with temperature. Values given for 20°C (68°F).",
+    "frequency_interpolation": "For frequencies between listed values, use linear or logarithmic interpolation.",
+    "multi_layer_models": "For human body, use layered model (skin-fat-muscle-bone) for better accuracy in near-field applications.",
+    "reflection_vs_transmission": "Metals cause reflection (σ >> ωε). Dielectrics cause transmission with attenuation (σ << ωε)."
+  }
+}
