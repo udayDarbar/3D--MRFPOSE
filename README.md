@@ -15,14 +15,14 @@ bodies driven by AMASS motion capture are placed in a room model built from meas
 real university teaching lab, then ray-traced with Sionna 2.0.1 at 2.4 GHz, 5.0 GHz and
 60 GHz across 3 TX and 4 RX.
 
-Because the world is synthetic, **ground truth is exact** — joint positions are read from the
+Because the world is synthetic, **ground truth is exact**  joint positions are read from the
 posed body, not fitted to observations. There is no annotation noise.
 
 | | |
 |---|---|
 | Frames | 5,961 (from 6,084 candidates) |
 | Sequence configurations | 200 (140 train / 30 val / 30 test) |
-| AMASS motions | 17 — CMU (15) + ACCAD (2) |
+| AMASS motions | 17 CMU (15) + ACCAD (2) |
 | Bands | 2.4 / 5.0 / 60 GHz · 3 TX · 4 RX · 25 paths · 8 Doppler steps |
 | Format | HDF5, 500-frame chunks |
 
@@ -30,7 +30,7 @@ Full schema, provenance and limitations: **[docs/DATASET_CARD.md](docs/DATASET_C
 
 ---
 
-## The dataset is not distributed — you regenerate it
+## The dataset is not distributed you regenerate it
 
 **There is no download.** The CIR and joint arrays are derived works of AMASS motion capture
 and SMPL-X body models, whose licences are non-commercial and do not permit redistributing
@@ -58,8 +58,8 @@ instead of a fresh random draw.
 
 **1. Obtain the source data** under your own licence agreement:
 
-- AMASS — [amass.is.tue.mpg.de](https://amass.is.tue.mpg.de), subsets **CMU** and **ACCAD**
-- SMPL-X — [smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de)
+- AMASS  [amass.is.tue.mpg.de](https://amass.is.tue.mpg.de), subsets **CMU** and **ACCAD**
+- SMPL-X  [smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de)
 
 **2. Run the pipeline** (`AMASS_ROOT` and `SMPLX_ROOT` point at your copies):
 
@@ -71,7 +71,7 @@ pipeline/04_chunk_augment/    frame validation, filtering, chunked HDF5 assembly
 ```
 
 Blender scripts run inside Blender's scripting tab; the ray tracer runs standalone on CUDA.
-A frame is kept iff its trace yields ≥ 15 valid paths — 6,084 candidates → 5,961 retained.
+A frame is kept iff its trace yields ≥ 15 valid paths  6,084 candidates → 5,961 retained.
 
 **3. Verify** before trusting any number you compute:
 
@@ -85,7 +85,7 @@ and that your 200 configurations match `splits/` with no cross-split overlap.
 > **Regenerated results will not be bit-identical.** GPU ray tracing is not guaranteed
 > reproducible across hardware or driver versions. Read your metrics against the **±5 mm
 > run-to-run band**, not as an exact match. That band is a conservative bound across
-> independently configured executions — it is *not* a multi-seed standard deviation.
+> independently configured executions  it is *not* a multi-seed standard deviation.
 
 ---
 
@@ -93,7 +93,7 @@ and that your 200 configurations match `splits/` with no cross-split overlap.
 
 **The split holds out body configurations, not motions.** The unit is the composite
 `{motion} × {gender} × {body shape}`. 15 of the 17 motions appear in all three splits. The
-benchmark measures generalization across body morphology under known motions — **not**
+benchmark measures generalization across body morphology under known motions  **not**
 generalization to unseen motions. See [DATASET_CARD §5](docs/DATASET_CARD.md).
 
 **Training here is synthetic-only.** No sim-to-real characterization has been performed.
@@ -117,7 +117,7 @@ python train.py --data ./data --splits ./splits --bands allbands --loss hybrid_n
 python eval.py  --data ./data --splits ./splits --bands allbands --loss hybrid_no_aux
 ```
 
-No trained checkpoint is distributed — it would carry the same derived-data restriction — so
+No trained checkpoint is distributed  it would carry the same derived-data restriction  so
 reproduction means retraining on your regenerated benchmark.
 
 Exact provenance for every number, including which results file is canonical and which
@@ -136,7 +136,7 @@ pipeline/            digital-twin generation, in four stages
 configs/            motion list, body variants, simulation parameters
 model/               architecture and losses
 train.py  eval.py    entry points
-splits/              frozen split indices — 140 / 30 / 30
+splits/              frozen split indices  140 / 30 / 30
 verify_dataset.py    integrity check for your regeneration
 docs/                dataset card, reproduction guide, provenance, inventory
 ```
@@ -145,9 +145,9 @@ docs/                dataset card, reproduction guide, provenance, inventory
 
 ## Licence
 
-Code (`pipeline/`, `model/`, `train.py`, `eval.py`, `verify_dataset.py`) — **MIT**, see
+Code (`pipeline/`, `model/`, `train.py`, `eval.py`, `verify_dataset.py`)  **MIT**, see
 [LICENSE](LICENSE).
-Docs, configs and splits (`docs/`, `configs/`, `splits/`, this file) — **CC BY-NC 4.0**.
+Docs, configs and splits (`docs/`, `configs/`, `splits/`, this file) **CC BY-NC 4.0**.
 
 AMASS and SMPL-X are **not** redistributed here. Any data you generate with this pipeline is
 a derived work of both and is governed by their non-commercial terms. See
